@@ -4,9 +4,11 @@ const crearTarea = async(peticion, respuesta) => {
     try{
         const titulo = peticion.body.titulo
         const descripcion = peticion.body.descripcion
+        const id = peticion.usuario.id
+
         let tarea = await Tarea.findOne({
             titulo: titulo,
-            usuario: '6b0064ee908e79a6a925b8e9'
+            usuario: id
         })
 
         if(tarea) return respuesta.status(400).json({
@@ -15,10 +17,10 @@ const crearTarea = async(peticion, respuesta) => {
 
         const objetoTarea = {
             titulo,
-            usuario: '6b0064ee908e79a6a925b8e9',
+            usuario: id
         }
 
-        if(descripcion !== undefinedn) {
+        if(descripcion !== undefined) {
             objetoTarea.descripcion = descripcion
         }
 
