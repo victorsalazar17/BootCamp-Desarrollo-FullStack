@@ -39,6 +39,23 @@ const crearTarea = async(peticion, respuesta) => {
     }
 }
 
+const traerTareas = async(peticion, respuesta) => {
+    try{
+        const tareas = await Tarea.find({
+            usuario: peticion.usuario.id
+        })
+
+        return respuesta.status(200).json({
+            tareas
+        })
+    } catch(error) {
+        return respuesta.status(500).json({
+            msg: `Error al traer tareas: ${ error.message }`
+        })
+    }
+}
+
 module.exports = {
-    crearTarea
+    crearTarea,
+    traerTareas
 }

@@ -1,9 +1,11 @@
 const express = require('express')
 const router = express.Router()
 
-const { crearTarea } = require('./../controllers/tarea.controller')
+const { crearTarea , traerTareas } = require('./../controllers/tarea.controller')
 const validarToken = require('./../middlewares/auth.middleware')
 
+// CRUD
 router.post('/tarea/crear', validarToken, crearTarea)
+router.get('/tareas', validarToken, traerTareas)
 
 module.exports = router
