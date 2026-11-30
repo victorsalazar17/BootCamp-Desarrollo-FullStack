@@ -55,7 +55,30 @@ const traerTareas = async(peticion, respuesta) => {
     }
 }
 
+const traerTareaPorId = async(peticion, respuesta) => {
+    try {
+        const tareaId = peticion.params.id
+        const usuarioId = peticion.usuario.id
+
+        const tarea = await Tarea.findOne({
+            _id: tareaId,
+            usuario: usuarioId
+        })
+
+        return respuesta.status(200).json({
+            tarea
+        })
+
+    } catch(error) {
+
+        return respuesta.status(500).json({
+            msg:`Error al traer tarea por id ${ error.message }`
+        })
+    }
+}
+
 module.exports = {
     crearTarea,
-    traerTareas
+    traerTareas,
+    traerTareaPorId
 }
