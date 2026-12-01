@@ -106,11 +106,29 @@ const actualizarTarea = async(peticion, respuesta) => {
     }
 }
 
+const eliminarTarea = async(peticion, respuesta) => {
+    try{
+        const tareaId = peticion.params.id
+        await Tarea.findByIdAndDelete(tareaId)
+
+        return respuesta.status(200).json({
+            msg: 'Elemento eliminado'
+        })
+
+    } catch(error) {
+
+        return respuesta.status(500).json({
+            msg: `Error eliminando tarea ${ error.message }`
+        })
+    }
+}
+
 
 
 module.exports = {
     crearTarea,
     traerTareas,
     traerTareaPorId,
-    actualizarTarea
+    actualizarTarea,
+    eliminarTarea
 }
