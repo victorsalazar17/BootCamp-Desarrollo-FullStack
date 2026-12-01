@@ -77,8 +77,40 @@ const traerTareaPorId = async(peticion, respuesta) => {
     }
 }
 
+const actualizarTarea = async(peticion, respuesta) => {
+    try{
+        const tareaId = peticion.params.id
+        const userId = peticion.usuario.id
+        const completado = peticion.body.completado
+
+        const tarea = await Tarea.findOneAndUpdate(
+            {
+                _id: tareaId,
+                usuario: userId
+            },
+            { completado },
+            {
+                returnDocument: 'after', // Devuelve el documento actualizado
+                runValidators: true //Corra las validaciones del Schema
+            }
+        )
+
+        return respuesta.status(200).json({
+            tarea
+        })
+    } catch(error) {
+
+        return respuesta.status(500).json({
+            msg: `Error actualizando tarea ${ error.message }`
+        })
+    }
+}
+
+
+
 module.exports = {
     crearTarea,
     traerTareas,
-    traerTareaPorId
+    traerTareaPorId,
+    actualizarTarea
 }
